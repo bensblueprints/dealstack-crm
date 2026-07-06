@@ -1,0 +1,15 @@
+services:
+  dealstack:
+    build: .
+    ports:
+      - "5336:5336"
+    environment:
+      - PORT=5336
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin}
+      - DATA_DIR=/data
+    volumes:
+      - dealstack-data:/data
+    restart: unless-stopped
+
+volumes:
+  dealstack-data:
